@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Call a real number $c>0$ admissible if the following holds.",
+      "id": "positive-real-constant",
+      "lean_fragment": "def hermanMiraftabProblem6Admissible (c : ℝ) : Prop :=\n  0 < c ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite group $G$ of order $n$ and every pair of positive integers $a,b$",
+      "id": "finite-group-universality",
+      "lean_fragment": "    ∀ (G : Type) [Group G] [Fintype G] (a b : ℕ),\n      0 < a → 0 < b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The size hypothesis is exactly $a,b\\ge 1$ and $ab\\le c\\sqrt{n}$.",
+      "id": "size-product-bound",
+      "lean_fragment": "      0 < a → 0 < b →\n      ((a * b : ℕ) : ℝ) ≤ c * Real.sqrt (Fintype.card G : ℝ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist subsets $S,T\\subseteq G$ of sizes $a$ and $b$ such that",
+      "id": "two-subsets-of-prescribed-sizes",
+      "lean_fragment": "      ∃ S T : Finset G,\n        S.card = a ∧ T.card = b ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$N_{S,T}(u):=\\bigl|\\{(s,t)\\in S\\times T:st=u\\}\\bigr|\\le 1\\qquad\\text{for every }u\\in G.$$",
+      "id": "at-most-one-ordered-representation",
+      "lean_fragment": "          Set.InjOn (fun p : G × G => p.1 * p.2) (Set.prod (S : Set G) (T : Set G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the set of admissible constants and whether it has a largest element.",
+      "id": "sharp-range-and-no-maximum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ c : ℝ, hermanMiraftabProblem6Admissible c ↔ c ∈ Set.Ioo 0 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6858c2a660fb93d416526e1c104636d78fc6d66a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement formalizes the arbitrary-subset reading of the page 20 display. It requires exact sizes and ordered multiplication injective on their product, and specifies the candidate admissible interval with both endpoints excluded.",
+      "credit": "Allen W. Herman and Bobby Miraftab posed Open Problem 6 in arXiv:2512.17110v1. The written solution for this reading is credited to TrureTuring issue 37571, as recorded in the fixed archive.",
+      "motivation": "Open Problem 6 asks how large a uniform square-root threshold can be for prescribed factor sizes when each group product must have a unique representation in its image.",
+      "statement": "Call a real number $c>0$ admissible if the following holds. For every finite group $G$ of order $n$ and every pair of positive integers $a,b$ with $ab\\le c\\sqrt{n}$, there exist subsets $S,T\\subseteq G$ of sizes $a$ and $b$ such that\n$$N_{S,T}(u):=\\bigl|\\{(s,t)\\in S\\times T:st=u\\}\\bigr|\\le 1\\qquad\\text{for every }u\\in G.$$\nDetermine the set of admissible constants and whether it has a largest element.",
+      "title": "Herman–Miraftab Open Problem 6 on unique products of arbitrary subsets"
+    },
+    "zh": {
+      "contribution": "Lean 形式化第 20 页公式的任意子集读法，以精确基数和有序乘法的单射性表述条件，并以双向等价把可行常数的候选集合写成开区间 (0, 2)。",
+      "credit": "Allen W. Herman 与 Bobby Miraftab 在 arXiv:2512.17110v1 提出开放问题 6。任意子集读法的书面答案归于固定档案所引的 TrureTuring 议题 37571。",
+      "motivation": "开放问题 6 问，在由有限群的阶决定的平方根尺度上，能取多大的统一常数，以保证两个指定大小的因子给出唯一的乘积表示。",
+      "statement": "若实数 $c>0$ 满足下述性质，便称它为可行常数。对任意阶为 $n$ 的有限群 $G$，以及任意满足 $ab\\le c\\sqrt{n}$ 的正整数 $a,b$，存在子集 $S,T\\subseteq G$，使得 $|S|=a$、$|T|=b$，并且\n$$N_{S,T}(u):=\\bigl|\\{(s,t)\\in S\\times T:st=u\\}\\bigr|\\le 1\\qquad\\text{对所有 }u\\in G\\text{ 成立。}$$\n求所有可行常数，并判断其中是否有最大值。",
+      "title": "Herman–Miraftab 开放问题 6：任意子集乘积的唯一表示"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-091404-0676-HermanMiraftabProblem6ArbitrarySubsets",
+  "review_scope": {
+    "boundary_cases": "The universal group range includes order one. At c = 2 the weak hypothesis admits sizes (1,2) there. At c = 0 the positivity conjunct fails. The target has both endpoints open.",
+    "correspondence": {
+      "conclusion": "The witnesses have exactly the requested sizes and their ordered multiplication is injective. The target asserts that the admissible set is (0, 2), giving supremum 2 with no largest constant.",
+      "correspondence": "The positivity, group and size binders, weak product bound, exact witness sizes, and injectivity each pair a verbatim manuscript excerpt with the corresponding frozen Lean fragment.",
+      "definitions": "Group order is the finite carrier cardinality. Witnesses are finite subsets. The representation count is the cardinality of the ordered multiplication fibre.",
+      "hypotheses": "Every finite group and each pair of positive integral sizes enter the test whenever their product is at most the constant times the square root of the group order.",
+      "reviewer": "site-review-3N8-0gdD-j3n0lNyjJibD9NvCpSwdHtQFHIDQ_auMtY",
+      "scope": "The frozen target chooses the local arbitrary-subset display on page 20. Page 3 gives a paper-wide symmetry convention and Problem 7 on page 21 excludes the identity and asks an asymptotic question. Those are separate scopes.",
+      "source_statement": "ArXiv v1, §5 item 4, page 20 asks for the largest universal positive constant for the displayed prescribed-size unique-product condition."
+    },
+    "dependencies": "The target imports Mathlib and uses real square root and order, Fintype.card, Finset.card, Set.prod, Set.InjOn, and Set.Ioo. The archive supplies the written citation for the claimed interval.",
+    "domains": "The constants are real, groups carry Group and Fintype on Type, the sizes are positive naturals, and the product domain is the ordered pairs in the two finite subsets.",
+    "nonvacuity": "For c = 1 in the trivial group, a = b = 1 meets the bound and the identity singleton in each factor satisfies the witness condition.",
+    "preparer": "site-publication-6858c2a660fb93d416526e1c104636d78fc6d66a",
+    "reviewer": "site-review-3N8-0gdD-j3n0lNyjJibD9NvCpSwdHtQFHIDQ_auMtY",
+    "source_sha256": "82aa6a4f0ba6f772e2e47d33200a232e8e94686e4be8096a0fda10e1edefbd96",
+    "target_digest": "2e83817c5ebdb38e91a27c4145748dee3ed033ab041a320d2ae7fc8e5ca2546b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Allen W. Herman",
+      "Bobby Miraftab"
+    ],
+    "locator": "§5, “Further Research”, item 4, Open Problem 6 and its setup, printed and PDF p. 20.",
+    "path": "README.md",
+    "prior_credit": "Herman and Miraftab posed Open Problem 6. TrureTuring’s written solution in issue #37571 determines the admissible interval (0, 2) for arbitrary subsets under the displayed quantifiers, using disjoint translates and the endpoint obstruction in the trivial group.",
+    "revision": "6858c2a660fb93d416526e1c104636d78fc6d66a",
+    "sha256": "82aa6a4f0ba6f772e2e47d33200a232e8e94686e4be8096a0fda10e1edefbd96"
+  },
+  "source_digest": "82aa6a4f0ba6f772e2e47d33200a232e8e94686e4be8096a0fda10e1edefbd96",
+  "sources": {
+    "README.md": {
+      "sha256": "82aa6a4f0ba6f772e2e47d33200a232e8e94686e4be8096a0fda10e1edefbd96"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef hermanMiraftabProblem6Admissible (c : ℝ) : Prop :=\n  0 < c ∧\n    ∀ (G : Type) [Group G] [Fintype G] (a b : ℕ),\n      0 < a → 0 < b →\n      ((a * b : ℕ) : ℝ) ≤ c * Real.sqrt (Fintype.card G : ℝ) →\n      ∃ S T : Finset G,\n        S.card = a ∧ T.card = b ∧\n          Set.InjOn (fun p : G × G => p.1 * p.2) (Set.prod (S : Set G) (T : Set G))\n\ndef wishpool_target_prop : Prop :=\n  ∀ c : ℝ, hermanMiraftabProblem6Admissible c ↔ c ∈ Set.Ioo 0 2\n",
+    "state": "preparing",
+    "target_digest": "2e83817c5ebdb38e91a27c4145748dee3ed033ab041a320d2ae7fc8e5ca2546b"
+  },
+  "target_id": "proposition"
+}
