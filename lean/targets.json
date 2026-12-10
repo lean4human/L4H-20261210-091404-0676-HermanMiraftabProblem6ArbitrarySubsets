@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091404-0676-HermanMiraftabProblem6ArbitrarySubsets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Call a real number $c>0$ admissible if the following holds. For every finite group $G$ of order $n$ and every pair of positive integers $a,b$ with $ab\\le c\\sqrt{n}$, there exist subsets $S,T\\subseteq G$ of sizes $a$ and $b$ such that\n$$N_{S,T}(u):=\\bigl|\\{(s,t)\\in S\\times T:st=u\\}\\bigr|\\le 1\\qquad\\text{for every }u\\in G.$$\nDetermine the set of admissible constants and whether it has a largest element.",
+          "title": "Herman–Miraftab Open Problem 6 on unique products of arbitrary subsets",
+          "value": "The problem asks for the sharp universal threshold for choosing two subsets of prescribed sizes whose products in a finite group have unique representations."
+        },
+        "zh": {
+          "statement": "若实数 $c>0$ 满足下述性质，便称它为可行常数。对任意阶为 $n$ 的有限群 $G$，以及任意满足 $ab\\le c\\sqrt{n}$ 的正整数 $a,b$，存在子集 $S,T\\subseteq G$，使得 $|S|=a$、$|T|=b$，并且\n$$N_{S,T}(u):=\\bigl|\\{(s,t)\\in S\\times T:st=u\\}\\bigr|\\le 1\\qquad\\text{对所有 }u\\in G\\text{ 成立。}$$\n求所有可行常数，并判断其中是否有最大值。",
+          "title": "Herman–Miraftab 开放问题 6：任意子集乘积的唯一表示",
+          "value": "本题要求确定最优的统一阈值，使任意有限群都能选取两个指定大小的子集，并使每个乘积都有唯一表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Allen W. Herman",
+          "Bobby Miraftab"
+        ],
+        "locator": "§5, “Further Research”, item 4, Open Problem 6 and its setup, printed and PDF p. 20.",
+        "path": "README.md",
+        "prior_credit": "Herman and Miraftab posed Open Problem 6. TrureTuring’s written solution in issue #37571 determines the admissible interval (0, 2) for arbitrary subsets under the displayed quantifiers, using disjoint translates and the endpoint obstruction in the trivial group.",
+        "revision": "6858c2a660fb93d416526e1c104636d78fc6d66a",
+        "sha256": "82aa6a4f0ba6f772e2e47d33200a232e8e94686e4be8096a0fda10e1edefbd96"
+      },
+      "state": "preparing",
+      "target_digest": "2e83817c5ebdb38e91a27c4145748dee3ed033ab041a320d2ae7fc8e5ca2546b"
+    }
+  }
 }
