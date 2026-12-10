@@ -24,6 +24,30 @@
           "value": "本题要求确定最优的统一阈值，使任意有限群都能选取两个指定大小的子集，并使每个乘积都有唯一表示。"
         }
       },
+      "review": {
+        "boundary_cases": "The universal group range includes order one. At c = 2 the weak hypothesis admits sizes (1,2) there. At c = 0 the positivity conjunct fails. The target has both endpoints open.",
+        "correspondence": {
+          "conclusion": "The witnesses have exactly the requested sizes and their ordered multiplication is injective. The target asserts that the admissible set is (0, 2), giving supremum 2 with no largest constant.",
+          "correspondence": "The positivity, group and size binders, weak product bound, exact witness sizes, and injectivity each pair a verbatim manuscript excerpt with the corresponding frozen Lean fragment.",
+          "definitions": "Group order is the finite carrier cardinality. Witnesses are finite subsets. The representation count is the cardinality of the ordered multiplication fibre.",
+          "hypotheses": "Every finite group and each pair of positive integral sizes enter the test whenever their product is at most the constant times the square root of the group order.",
+          "reviewer": "site-review-3N8-0gdD-j3n0lNyjJibD9NvCpSwdHtQFHIDQ_auMtY",
+          "scope": "The frozen target chooses the local arbitrary-subset display on page 20. Page 3 gives a paper-wide symmetry convention and Problem 7 on page 21 excludes the identity and asks an asymptotic question. Those are separate scopes.",
+          "source_statement": "ArXiv v1, §5 item 4, page 20 asks for the largest universal positive constant for the displayed prescribed-size unique-product condition."
+        },
+        "dependencies": "The target imports Mathlib and uses real square root and order, Fintype.card, Finset.card, Set.prod, Set.InjOn, and Set.Ioo. The archive supplies the written citation for the claimed interval.",
+        "domains": "The constants are real, groups carry Group and Fintype on Type, the sizes are positive naturals, and the product domain is the ordered pairs in the two finite subsets.",
+        "evidence": {
+          "audit_sha256": "d9fd1afb43b75355319bc28140070f99fa8089ffb178b5f0c7c5c3e38fd87450",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4bf973688fd1dd38cae2b20abd0e29fa90a283558e27fad7de2077ecb498af9f"
+        },
+        "nonvacuity": "For c = 1 in the trivial group, a = b = 1 meets the bound and the identity singleton in each factor satisfies the witness condition.",
+        "preparer": "site-publication-6858c2a660fb93d416526e1c104636d78fc6d66a",
+        "reviewer": "site-review-3N8-0gdD-j3n0lNyjJibD9NvCpSwdHtQFHIDQ_auMtY",
+        "source_sha256": "82aa6a4f0ba6f772e2e47d33200a232e8e94686e4be8096a0fda10e1edefbd96",
+        "target_digest": "2e83817c5ebdb38e91a27c4145748dee3ed033ab041a320d2ae7fc8e5ca2546b"
+      },
       "source": {
         "authors": [
           "Allen W. Herman",
@@ -35,7 +59,7 @@
         "revision": "6858c2a660fb93d416526e1c104636d78fc6d66a",
         "sha256": "82aa6a4f0ba6f772e2e47d33200a232e8e94686e4be8096a0fda10e1edefbd96"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2e83817c5ebdb38e91a27c4145748dee3ed033ab041a320d2ae7fc8e5ca2546b"
     }
   }
