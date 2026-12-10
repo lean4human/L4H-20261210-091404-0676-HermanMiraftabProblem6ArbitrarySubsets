@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The left side is false at zero and at all negative constants by its first conjunct. The open interval also excludes those constants.",
+      "clause": "positive-real-constant",
+      "conclusion": "Every admissible constant is positive, and deciding admissibility for a positive constant requires deciding the remaining universal property.",
+      "definitions": "The definition takes a real argument c and conjoins 0 < c with the universally quantified finite group property.",
+      "dependencies": "The comparison uses the real number order, and the final declaration reuses the same admissibility predicate for each real c.",
+      "hypotheses": "Positivity is part of what it means for a constant to be admissible. The group and size requirements occur inside the second conjunct.",
+      "nonvacuity": "The inequality 0 < c holds for positive real constants such as 1. Admissibility asserts the finite group condition as well.",
+      "quantifiers": "The universal binder ranges over all real constants, with positivity tested inside the admissibility predicate.",
+      "scope_and_credit": "The restriction c > 0 comes from Herman and Miraftab, arXiv v1, page 20. The interval is attributed to the later written solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group has order one and is in the domain. Nonabelian groups are also included by the Group hypothesis.",
+      "clause": "finite-group-universality",
+      "conclusion": "Every finite group in that universe must supply the required witnesses whenever both requested sizes meet the numerical premises.",
+      "definitions": "The group operations are supplied by Group and the finite carrier by Fintype. Its cardinality provides the order named n in the manuscript.",
+      "dependencies": "A group has an identity and hence an inhabited carrier. Fintype.card measures group order and the size variables are naturals.",
+      "hypotheses": "The carrier is a Type carrying a finite group structure, and positivity of each natural number implements a,b ≥ 1.",
+      "nonvacuity": "The trivial group is a valid input, and c = 1 with a = b = 1 meets the numerical premises there.",
+      "quantifiers": "For a fixed constant, the finite group and both positive integer sizes are universally quantified before the existential factors.",
+      "scope_and_credit": "Page 20 states the universal finite group quantifier. The archived written result and scratch Lean check use the same finite group scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At c = 2 the numerical bound accepts a = 1, b = 2 in the trivial group, so the witness requirement applies at the endpoint.",
+      "clause": "size-product-bound",
+      "conclusion": "Meeting the weak size bound places that pair within the required existential conclusion, including equality at the threshold.",
+      "definitions": "Lean multiplies the natural sizes and then coerces their product to ℝ. The square root applies to the real coercion of the group order.",
+      "dependencies": "Real.sqrt and the real coercions express the printed square root of the order. The weak inequality uses the real order.",
+      "hypotheses": "The size premises are a,b ≥ 1 and the weak bound ab ≤ c√n. There are no separate assumptions a ≤ n or b ≤ n.",
+      "nonvacuity": "For c = 1, the trivial group and a = b = 1 give a concrete instance of equality in the size bound.",
+      "quantifiers": "For each universally quantified pair a,b, the implication tests its product against the threshold for that group and constant.",
+      "scope_and_credit": "The square-root bound is from arXiv v1, page 20. The archive also solves a separate comparison with individual size premises.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive sizes force both witnesses to be nonempty. A requested size exceeding the group order rules out that witness.",
+      "clause": "two-subsets-of-prescribed-sizes",
+      "conclusion": "There must be two subsets with exact cardinalities a and b and the shared multiplication injectivity property.",
+      "definitions": "In a finite type, a Finset G represents a subset of G, and its card gives the number of distinct elements of that subset.",
+      "dependencies": "Finset.card states the exact sizes, and the coercions from the two Finsets to sets give the domain of multiplication.",
+      "hypotheses": "The premises come from the admissibility predicate. Each witness is a subset of G under the local arbitrary-subset reading of page 20.",
+      "nonvacuity": "In the size-one case the identity singleton is a permitted factor. For a = b = 1 it provides both factors and a single product.",
+      "quantifiers": "The existential S and T depend on the chosen group and sizes and are jointly quantified after all size hypotheses.",
+      "scope_and_credit": "Page 20 supplies the subset formulation. The frozen manuscript selects its arbitrary-subset reading and records the inverse-closure scope explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Elements outside ST have empty fibres. The product order remains st even when the ambient group is nonabelian.",
+      "clause": "at-most-one-ordered-representation",
+      "conclusion": "Every fibre has at most one pair. Equivalently, every element in the image ST has exactly one representing ordered pair.",
+      "definitions": "The fibre at u consists of ordered pairs in S × T whose product in that order is u. Set.InjOn enforces pair equality within each fibre.",
+      "dependencies": "Set.prod forms the domain, the pair projections select its coordinates, and Group multiplication is applied in the order displayed in the paper.",
+      "hypotheses": "The two factors have the prescribed sizes. The domain consists of the ordered pairs with first coordinate in S and second coordinate in T.",
+      "nonvacuity": "A product of identity singletons has one pair and satisfies the test. A fibre with two distinct pairs would violate injectivity.",
+      "quantifiers": "The manuscript tests every u in G. Lean tests any two pairs in the product domain that have equal multiplication values.",
+      "scope_and_credit": "The fibre condition is from page 20. Page 21 poses the separate asymptotic problem with identity-free factors, with Cayley factorization discussed there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are excluded. The archive cites the trivial group and sizes (1,2) for every c at or above 2.",
+      "clause": "sharp-range-and-no-maximum",
+      "conclusion": "Proving the target would establish exactly the interval (0, 2), whose supremum is 2 and which has no largest element.",
+      "definitions": "Set.Ioo 0 2 is the open real interval with endpoints 0 and 2. Its equality to the admissible range determines the extremal outcome.",
+      "dependencies": "This clause uses the earlier definition and the real open interval. The archive gives written support and reports a standalone Lean check.",
+      "hypotheses": "The range uses the universal finite group test and exact numerical premises encoded in hermanMiraftabProblem6Admissible.",
+      "nonvacuity": "The asserted interval is nonempty, containing 1. For every c in it, the midpoint of c and 2 is another interval member strictly above c.",
+      "quantifiers": "The goal is an equivalence for every real c, so both interval membership and admissibility must imply the other.",
+      "scope_and_credit": "Herman and Miraftab pose the extremal question on page 20. The numerical interval is the conclusion credited to TrureTuring issue 37571.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4bf973688fd1dd38cae2b20abd0e29fa90a283558e27fad7de2077ecb498af9f",
+  "repository": "lean4human/L4H-20261210-091404-0676-HermanMiraftabProblem6ArbitrarySubsets",
+  "reviewer_operation": "site-review-3N8-0gdD-j3n0lNyjJibD9NvCpSwdHtQFHIDQ_auMtY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the entire frozen mathematical statement and the assumptions that fix its scope. I compared arXiv v1, page 20 with the English manuscript, both decoded portal versions and the exact Lean source. The universal finite group domain, independent positive integer sizes, weak square-root bound, exact subset sizes, and ordered multiplication fibres agree under the local arbitrary-subset reading declared in the manuscript. The paper-wide inverse-closure convention on page 3 and the identity-free asymptotic Problem 7 on page 21 were checked as separate scopes. The final equivalence expresses the interval from the archived written solution as a positive proposition and answers the largest-constant question via its missing upper endpoint.",
+  "source_digest": "82aa6a4f0ba6f772e2e47d33200a232e8e94686e4be8096a0fda10e1edefbd96",
+  "target_id": "proposition"
+}
